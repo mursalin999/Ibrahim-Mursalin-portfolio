@@ -1,10 +1,11 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Award, BookOpenText, Crown, Images, Sparkles, Waves, Palette, FileText, ExternalLink, BookOpen, Cpu, GraduationCap, Layers, Users, Leaf, Mail, Github, Linkedin, } from "lucide-react";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
+import SeoHead from "@/components/SeoHead";
+import { buildHomepageGraph } from "@/lib/seo";
 import { useTilt } from "@/hooks/use-tilt";
 import ibrahimPhoto from "@/assets/ibrahim-photo.jpg";
 import posterJordan from "@/assets/portfolio/poster-jordan.png";
@@ -17,7 +18,7 @@ const doorways = [
         eyebrow: "01 · Graphic Design",
         title: "Brand marks, posters & motion for scroll-stopping identity.",
         blurb: "3–4 years crafting logos, campaign posters, apparel, book covers, YouTube thumbnails and motion for brands across Bangladesh and abroad.",
-        to: "/graphic-design",
+        to: "/portfolio",
         cta: "Enter the gallery",
         icon: Palette,
         media: posterJordan,
@@ -51,7 +52,7 @@ function DoorwayCard({ d, i }) {
         <div className={`absolute -top-24 -right-24 w-56 h-56 rounded-full blur-[80px] pointer-events-none ${d.accent === "secondary" ? "bg-accent/12" : "bg-primary/12"}`}/>
 
         <div className="relative flex items-start justify-between mb-8">
-          {d.logo ? (<img src={d.logo} alt="" className="w-11 h-11 rounded-lg border border-border/70 object-cover" loading="lazy"/>) : (<div className="w-11 h-11 rounded-lg border border-border/70 bg-background/60 flex items-center justify-center">
+          {d.logo ? (<img src={d.logo} alt="" aria-hidden="true" width={44} height={44} decoding="async" className="w-11 h-11 rounded-lg border border-border/70 object-cover" loading="lazy"/>) : (<div className="w-11 h-11 rounded-lg border border-border/70 bg-background/60 flex items-center justify-center">
               <d.icon size={18} className={d.accent === "secondary" ? "text-accent" : "text-primary"}/>
             </div>)}
           <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
@@ -60,7 +61,7 @@ function DoorwayCard({ d, i }) {
         </div>
 
         {d.media && (<div className="relative mb-6 rounded-lg overflow-hidden border border-border/70 aspect-[16/10]">
-            <img src={d.media} alt={d.title} className="w-full h-full object-cover" loading="lazy"/>
+            <img src={d.media} alt={d.title} decoding="async" className="w-full h-full object-cover" loading="lazy"/>
             <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"/>
           </div>)}
 
@@ -85,17 +86,16 @@ function DoorwayCard({ d, i }) {
 }
 const Index = () => {
     return (<div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Ibrahim Mursalin — Designer · Researcher · Developer</title>
-        <meta name="description" content="Ibrahim Mursalin — independent student researcher, graphic designer, and self-taught developer working on human-centered technology for education, creativity and environmental action."/>
-        <link rel="canonical" href="https://ibrahimmursalin.pro.bd/"/>
-        <meta property="og:title" content="Ibrahim Mursalin — Designer · Researcher · Developer"/>
-        <meta property="og:description" content="Graphic design, BaySentinel (SDG 14), and DesignLens — noticing what others miss and surfacing it."/>
-        <meta property="og:url" content="https://ibrahimmursalin.pro.bd/"/>
-      </Helmet>
+      <SeoHead
+        title="Ibrahim Mursalin | Student, Researcher, Designer & Innovator"
+        description="Discover Ibrahim Mursalin, a Bangladeshi student and independent researcher interested in Human-Computer Interaction, Artificial Intelligence, accessible design and environmental technology."
+        path="/"
+        jsonLd={buildHomepageGraph()}
+      />
 
       <AppNav />
 
+      <main>
       {/* ── HERO with Signal Field ─────────────────────────── */}
       <section className="relative min-h-[100svh] flex items-center overflow-hidden">
         <SignalField variant="hero"/>
@@ -103,17 +103,18 @@ const Index = () => {
         <div className="container mx-auto max-w-6xl relative z-10 px-5 md:px-10 py-32 md:py-40">
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="font-mono text-[11px] tracking-[0.3em] uppercase text-primary mb-8 flex items-center gap-3">
             <span className="inline-block w-8 h-px bg-primary/60"/>
-            Independent Student Researcher · MMXXVI
+            Independent Student Researcher · Bangladesh
           </motion.p>
 
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02] text-foreground max-w-5xl">
             Ibrahim Mursalin
-            <br />
-            <span className="text-primary">Independent Student Researcher.</span>
           </motion.h1>
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="mt-2 font-heading text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-primary max-w-5xl">
+            Student, Researcher &amp; Designer.
+          </motion.p>
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.28 }} className="mt-6 font-mono text-[11px] md:text-xs tracking-[0.28em] uppercase text-muted-foreground">
-            Graphic Designer · Human–Computer Interaction · Artificial Intelligence · Technology for Social Impact
+            UI/UX &amp; Graphic Design · Human–Computer Interaction · Artificial Intelligence · Environmental Technology
           </motion.p>
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }} className="mt-8 max-w-2xl text-base md:text-lg text-foreground/85 leading-relaxed">
@@ -125,15 +126,15 @@ const Index = () => {
               Explore my journey
               <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/>
             </Link>
+            <Link to="/development" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-border/70 text-foreground/90 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
+              Projects &amp; Apps
+            </Link>
             <Link to="/research" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-border/70 text-foreground/90 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
               Research
             </Link>
-            <Link to="/graphic-design" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-border/70 text-foreground/90 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
+            <Link to="/portfolio" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-border/70 text-foreground/90 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
               Graphic Design
             </Link>
-            <a href="#publications" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-border/70 text-foreground/90 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
-              Publications
-            </a>
           </motion.div>
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.9 }} className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl">
@@ -222,7 +223,7 @@ const Index = () => {
         <div className="container mx-auto max-w-6xl grid lg:grid-cols-[auto_1fr] gap-12 lg:gap-16 items-start">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }} className="relative w-56 md:w-72 shrink-0" style={{ willChange: "transform" }}>
             <div className="relative rounded-2xl overflow-hidden border border-border/70">
-              <img src={ibrahimPhoto} alt="Ibrahim Mursalin — designer, researcher, developer based in Bangladesh" className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"/>
+              <img src={ibrahimPhoto} width={1080} height={1350} decoding="async" alt="Ibrahim Mursalin — student, independent researcher, and designer from Bangladesh" className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"/>
             </div>
             <div className="absolute -z-10 -bottom-3 -left-3 w-full h-full rounded-2xl bg-gradient-to-br from-primary/20 to-accent/15 blur-md"/>
           </motion.div>
@@ -237,23 +238,23 @@ const Index = () => {
 
             <div className="mt-8 space-y-5 max-w-2xl text-muted-foreground leading-relaxed text-[15px]">
               <p>
-                I started with <strong className="text-foreground">graphic design</strong> — self-taught, late nights, YouTube tutorials, freelance jobs for local Bangladeshi brands. Design taught me to notice things: hierarchy, contrast, how a single decision changes how a stranger feels about a brand.
+                I am a secondary-school student in Mymensingh, Bangladesh who started with <strong className="text-foreground">graphic and UI/UX design</strong> — self-taught, late nights, YouTube tutorials, and freelance jobs for local Bangladeshi brands. Design taught me to notice hierarchy, contrast, and how a single decision shapes trust.
               </p>
               <p>
-                Curiosity pulled me into <strong className="text-foreground">programming</strong>, then into <strong className="text-foreground">AI</strong>. I wanted to understand the tools that were quietly reshaping the field I'd just entered. That question — how do these systems actually help or hinder a learner? — led me into <strong className="text-foreground">Human–Computer Interaction</strong>.
+                Curiosity pulled me into <strong className="text-foreground">programming</strong>, then into <strong className="text-foreground">Artificial Intelligence</strong>. I wanted to understand how emerging tools help or hinder a learner, which led me into <strong className="text-foreground">Human–Computer Interaction (HCI)</strong> and early accessible-learning prototypes like <Link to="/development/studybuddy" className="text-primary hover:underline font-medium">StudyBuddy</Link>.
               </p>
               <p>
-                HCI made me a <strong className="text-foreground">researcher</strong>. I ran a small empirical study, wrote a thesis, and archived it on Zenodo (CERN). Today I build <strong className="text-foreground">technology for social impact</strong> — DesignLens for design learners, Bay Sentinel for marine conservation — and I'm looking for research groups to grow alongside.
+                HCI made me an <strong className="text-foreground">independent researcher</strong>. I ran an empirical user study, archived a preprint on Zenodo (CERN), and now build accessible environmental and educational technology — including <Link to="/development/baysentinel" className="text-primary hover:underline font-medium">Bay Sentinel</Link>, <Link to="/development/designlens" className="text-primary hover:underline font-medium">DesignLens</Link>, and <Link to="/development/terraflux" className="text-primary hover:underline font-medium">TerraFlux</Link> (for the NASA Space Apps Challenge).
               </p>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-2">
               {[
             "Self-taught",
-            "Graphic Design",
+            "UI/UX & Graphic Design",
             "HCI Research",
-            "Vision-LLM Pipelines",
-            "React · TypeScript",
+            "Artificial Intelligence",
+            "Environmental Technology",
             "Formative Assessment",
             "Citizen Science",
             "Bangladesh · Global South",
@@ -443,9 +444,9 @@ const Index = () => {
                 <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-4">
                   Flagship Research · DesignLens
                 </p>
-                <h3 className="font-heading text-2xl md:text-4xl font-bold tracking-tight text-foreground leading-[1.15]">
+                <h2 className="font-heading text-2xl md:text-4xl font-bold tracking-tight text-foreground leading-[1.15]">
                   AI-mediated design critique for self-taught junior designers in low-resource contexts.
-                </h3>
+                </h2>
                 <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
                   {[
             ["Question", "Can persona-driven vision-LLM critique scaffold junior designers where mentors are unavailable?"],
@@ -463,13 +464,13 @@ const Index = () => {
                   <Link to="/research" className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all">
                     Read the paper <ArrowUpRight size={14}/>
                   </Link>
-                  <a href="https://designlens-v1.lovable.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border/70 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
+                  <a href="https://designlens-v1.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border/70 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors">
                     Try DesignLens <ExternalLink size={13}/>
                   </a>
                 </div>
               </div>
               <div className="relative min-h-[280px] border-t lg:border-t-0 lg:border-l border-border/60">
-                <img src="/images/projects/designlens-critique.jpg" alt="DesignLens critique interface" className="absolute inset-0 w-full h-full object-cover" loading="lazy"/>
+                <img src="/images/projects/designlens-critique.jpg" decoding="async" alt="DesignLens AI design critique interface by Ibrahim Mursalin" className="absolute inset-0 w-full h-full object-cover" loading="lazy"/>
                 <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"/>
               </div>
             </div>
@@ -491,7 +492,7 @@ const Index = () => {
 
           <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="rounded-2xl overflow-hidden border border-border/60 aspect-[16/10]">
-              <img src="/images/projects/baysentinel-live-map.jpg" alt="Bay Sentinel live ghost-gear map" className="w-full h-full object-cover" loading="lazy"/>
+              <img src="/images/projects/baysentinel-live-map.jpg" decoding="async" alt="Bay Sentinel live ghost-gear conservation map across the Bay of Bengal" className="w-full h-full object-cover" loading="lazy"/>
             </motion.div>
             <div className="space-y-6">
               {[
@@ -505,8 +506,8 @@ const Index = () => {
                   </p>
                   <p className="text-sm md:text-[15px] text-foreground/85 leading-relaxed">{v}</p>
                 </div>))}
-              <Link to="/development" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors pt-2">
-                Full case study <ArrowUpRight size={14}/>
+              <Link to="/development/baysentinel" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors pt-2">
+                Full Bay Sentinel case study <ArrowUpRight size={14}/>
               </Link>
             </div>
           </div>
@@ -575,7 +576,7 @@ const Index = () => {
             "Independent AI research conducted without institutional affiliation.",
             "Thesis peer-archived on Zenodo (CERN Open Repository) with a permanent DOI.",
             "Conducted structured user evaluation with 12 self-taught junior designers in Bangladesh.",
-            "Developed multiple production web applications (BaySentinel, DesignLens V1 & V2, StudyBuddy).",
+            "Developed multiple web applications and environmental tools (BaySentinel, DesignLens, TerraFlux, StudyBuddy).",
             "Created open-access technology for environmental awareness aligned with UN SDG 13 & 14.",
             "Arena Candidate Master (ACM) title from FIDE — regional team captain, National U-20 competitor.",
         ].map((f, i) => (<motion.div key={f} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.04 }} className="panel rounded-xl p-6">
@@ -700,9 +701,9 @@ const Index = () => {
                 <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-3">
                   Beyond Research
                 </p>
-                <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                  Chess, olympiads & the habits behind the work.
-                </h3>
+                <h2 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                  Chess, olympiads &amp; the habits behind the work.
+                </h2>
                 <div className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 rounded-lg border border-accent/30 bg-accent/[0.06]">
                   <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-accent">FIDE Title</span>
                   <span className="text-sm text-foreground font-medium">Arena Candidate Master (ACM)</span>
@@ -785,6 +786,7 @@ const Index = () => {
         </div>
       </section>
 
+      </main>
       <AppFooter />
     </div>);
 };

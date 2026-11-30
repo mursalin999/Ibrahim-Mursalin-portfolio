@@ -1,8 +1,32 @@
-# Ibrahim Mursalin – Freelance Graphic Designer
+# Ibrahim Mursalin — Student, Independent Researcher & Designer (Bangladesh)
 
-> Portfolio of Ibrahim Mursalin, a freelance graphic designer specializing in logo design, brand identity, t-shirt graphics, book covers, social media posters, YouTube thumbnails, and motion graphics.
+> Official personal website and portfolio of Ibrahim Mursalin (`https://ibrahimmursalin.pro.bd`), a secondary-school student, independent Human-Computer Interaction (HCI) researcher, UI/UX & graphic designer, and innovator based in Mymensingh, Bangladesh.
 
-## Pages
+## Core Identity & Focus Areas
 
-- [Home](/): About Ibrahim, services, featured work, tools, testimonials, and contact.
-- [Portfolio](/portfolio): Full gallery of posters, videos & motion, logos, t-shirts, book covers, and YouTube thumbnails.
+- Human-Computer Interaction (HCI) & AI-assisted educational tools
+- Environmental technology & citizen science in Bangladesh
+- UI/UX design, graphic design, branding, and visual communication
+- Competitive chess (FIDE Arena Candidate Master, FIDE ID: 532020775)
+
+## Official Pages
+
+- [Home](https://ibrahimmursalin.pro.bd/): Biography, research interests, flagship work, Zenodo publication, and contact.
+- [Projects & Web Apps](https://ibrahimmursalin.pro.bd/development): Full case studies across Bay Sentinel, DesignLens, TerraFlux, and StudyBuddy.
+- [Bay Sentinel](https://ibrahimmursalin.pro.bd/development/baysentinel): AI-powered bilingual coastal conservation platform for the Bay of Bengal (`https://baysentinel.pro.bd`).
+- [DesignLens](https://ibrahimmursalin.pro.bd/development/designlens): AI-powered graphic design critique platform backed by a peer-archived HCI study (`https://designlens-v1.vercel.app`).
+- [TerraFlux](https://ibrahimmursalin.pro.bd/development/terraflux): NASA Space Apps Challenge 2026 environmental data visualization combining MODIS and VIIRS active fire records (`https://terra-flux.vercel.app`).
+- [StudyBuddy](https://ibrahimmursalin.pro.bd/development/studybuddy): AI-assisted accessible learning platform concept built in 2024.
+- [Research & Preprints](https://ibrahimmursalin.pro.bd/research): Zenodo-archived research thesis (`https://doi.org/10.5281/zenodo.21738196`).
+- [Achievements](https://ibrahimmursalin.pro.bd/achievements): Atlântia STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE ACM.
+- [Achievements Gallery](https://ibrahimmursalin.pro.bd/achievements-gallery): Chronological certificates and award ceremony timeline.
+- [Graphic Design Portfolio](https://ibrahimmursalin.pro.bd/portfolio): Brand marks, social posters, t-shirt graphics, book covers, thumbnails, and motion graphics.
+- [Journey](https://ibrahimmursalin.pro.bd/journey): Eleven milestones from self-taught graphic design to independent research.
+
+## Verified Profiles
+
+- GitHub: https://github.com/mursalin999
+- LinkedIn: https://www.linkedin.com/in/ibrahimmursalin
+- Behance: https://www.behance.net/ibrahimmursalin
+- Zenodo DOI: https://doi.org/10.5281/zenodo.21738196
+- FIDE Profile: https://ratings.fide.com/profile/532020775

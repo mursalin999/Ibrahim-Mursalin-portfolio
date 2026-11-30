@@ -214,15 +214,7 @@ export const previousAchievements = [
       { label: "Selection", value: "Selected to represent Bangladesh at the international round in Egypt" },
       { label: "Project", value: "Bay Sentinel (Ocean Sentinel)" },
     ],
-    evidenceImages: [
-      {
-        id: "iic-certificate",
-        label: "IIC 2026 Winner Certificate",
-        caption: "Bangladesh National Round Winner documentation for Bay Sentinel (placeholder awaiting upload).",
-        src: null,
-        placeholderHint: "/assets/aistudio/iic-2026-certificate.jpg",
-      },
-    ],
+    evidenceImages: [],
     externalLinks: [
       { label: "Visit Bay Sentinel", href: "https://baysentinel.pro.bd" },
     ],
@@ -436,18 +428,6 @@ export const achievementGalleryTimeline = [
           "Certificate of Participation recognizing Ibrahim Mursalin (Team Ocean Sentinel) as First Runner-Up at WSDG Bangladesh National Round 2026.",
         image: "/assets/aistudio/WSDG26_certificate__3_6664f9a0.jpg",
         detailPath: "/achievements/wsdg-2026",
-      },
-      {
-        id: "iic-winner-2026",
-        achievementId: "iic-2026",
-        title: "International Innovation Competition — National Round Winner",
-        date: "2026",
-        category: "Innovation · Bay Sentinel",
-        description:
-          "Winner of the Bangladesh National Round for Bay Sentinel, selected to represent Bangladesh at the international round in Egypt.",
-        image: null,
-        placeholderLabel: "IIC 2026 Certificate / Photo Placeholder",
-        detailPath: "/achievements/iic-2026",
       },
     ],
   },

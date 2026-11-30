@@ -1,9 +1,10 @@
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, FileText } from "lucide-react";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
+import SeoHead from "@/components/SeoHead";
+import { PERSON_ID, SITE_URL } from "@/lib/seo";
 const papers = [
     {
         year: "2026",
@@ -41,9 +42,9 @@ function PaperSpecimen({ p, i }) {
       </div>
 
       <div className="relative z-10 p-6 md:p-10">
-        <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-[1.15] max-w-4xl">
+        <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-[1.15] max-w-4xl">
           {p.title}
-        </h3>
+        </h2>
         <p className="mt-4 text-sm text-muted-foreground">
           <span className="font-mono uppercase tracking-widest text-[10px] mr-2">Author</span>
           {p.authors}
@@ -102,18 +103,47 @@ function PaperSpecimen({ p, i }) {
     </motion.article>);
 }
 const ResearchPage = () => {
+    const primaryPaper = papers[0];
+    const scholarlySchema = {
+      "@type": "ScholarlyArticle",
+      "@id": `${SITE_URL}/research#designlens-paper`,
+      headline: primaryPaper.title,
+      author: { "@id": PERSON_ID },
+      datePublished: primaryPaper.year,
+      publisher: {
+        "@type": "Organization",
+        name: "Zenodo (CERN Open Repository)",
+      },
+      identifier: primaryPaper.href,
+      sameAs: primaryPaper.href,
+      url: `${SITE_URL}/research`,
+      inLanguage: "en",
+      abstract: primaryPaper.abstract,
+      about: [
+        "Human-Computer Interaction",
+        "Artificial Intelligence in Education",
+        "AI-Powered Design Critique",
+        "Formative Assessment",
+      ],
+      isBasedOn: "https://designlens-v1.vercel.app",
+    };
+
     return (<div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Research — Ibrahim Mursalin</title>
-        <meta name="description" content="Peer-archived independent research on AI-mediated design pedagogy for low-resource contexts. Preprint on Zenodo (CERN). +25.6 pts mean improvement (n=12)."/>
-        <link rel="canonical" href="https://ibrahimmursalin.pro.bd/research"/>
-        <meta property="og:title" content="Research — Ibrahim Mursalin"/>
-        <meta property="og:description" content="Zenodo-archived thesis on vision-LLM design critique for junior designers in low-resource contexts."/>
-        <meta property="og:url" content="https://ibrahimmursalin.pro.bd/research"/>
-      </Helmet>
+      <SeoHead
+        title="Research & Preprints | Ibrahim Mursalin — DesignLens HCI Study (Zenodo)"
+        description="Peer-archived independent HCI research by Ibrahim Mursalin on AI-mediated design critique for self-taught junior designers in low-resource contexts. Archived on Zenodo (CERN), +25.6 pts mean improvement (n=12)."
+        path="/research"
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Research & Preprints", path: "/research" },
+        ]}
+        extraEntities={[scholarlySchema]}
+      />
 
       <AppNav />
 
+      <main>
       <section className="relative pt-32 md:pt-44 pb-16 px-5 md:px-10 overflow-hidden">
         <div className="absolute inset-0 opacity-50">
           <SignalField variant="ambient"/>
@@ -173,7 +203,7 @@ const ResearchPage = () => {
             },
             {
                 k: "Impact",
-                v: "The pipeline is portable to any low-resource South Asian design education context. Beyond the paper: an open web tool (designlens-v1.lovable.app) that junior designers can use today.",
+                v: "The pipeline is portable to any low-resource South Asian design education context. Beyond the paper: an open web tool (designlens-v1.vercel.app) that junior designers can use today.",
             },
         ].map((s, i) => (<motion.div key={s.k} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: i * 0.05 }} className="panel rounded-xl p-6 md:p-8 grid md:grid-cols-[220px_1fr] gap-4 md:gap-8">
                 <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-primary">
@@ -211,9 +241,9 @@ const ResearchPage = () => {
               {[
             { label: "Thesis (PDF)", href: "https://doi.org/10.5281/zenodo.21738196" },
             { label: "Zenodo Record", href: "https://doi.org/10.5281/zenodo.21738196" },
-            { label: "DesignLens App", href: "https://designlens-v1.lovable.app" },
+            { label: "DesignLens App", href: "https://designlens-v1.vercel.app" },
             { label: "Contact author", href: "mailto:ibrahimmursalin766@gmail.com" },
-        ].map((d) => (<a key={d.label} href={d.href} target={d.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group flex items-center justify-between px-4 py-3 rounded-md border border-border/70 hover:border-primary/50 hover:bg-primary/5 transition-colors">
+        ].map((d) => (<a key={d.label} href={d.href} target={d.href.startsWith("http") ? "_blank" : undefined} rel={d.href.startsWith("http") ? "noopener noreferrer" : undefined} className="group flex items-center justify-between px-4 py-3 rounded-md border border-border/70 hover:border-primary/50 hover:bg-primary/5 transition-colors">
                   <span className="text-sm text-foreground/90 font-medium">{d.label}</span>
                   <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-primary transition-colors"/>
                 </a>))}
@@ -221,6 +251,7 @@ const ResearchPage = () => {
           </motion.div>
         </div>
       </section>
+      </main>
 
       <AppFooter />
     </div>);

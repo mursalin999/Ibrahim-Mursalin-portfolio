@@ -1,11 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
-import { useRef, useState } from "react";
+import SeoHead from "@/components/SeoHead";
 import { Play } from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
 import logo1 from "@/assets/portfolio/logo-1.jpg";
@@ -197,7 +196,7 @@ const PortfolioSection = ({ id, title, intro, projects, onImageClick, rationale,
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project, i) => (<motion.div key={project.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, delay: i * 0.06 }} className={`group glass-card rounded-xl overflow-hidden hover:border-primary/30 transition-all duration-500 hover:glow-primary ${project.wide ? "sm:col-span-2 lg:col-span-3" : ""}`}>
             <button type="button" onClick={() => onImageClick(project)} aria-label={`View ${project.title} full size`} className={`relative overflow-hidden block w-full cursor-zoom-in ${project.wide ? "aspect-video" : "aspect-square"}`}>
-              <img src={project.image} alt={`${project.title} by Ibrahim Mursalin`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy"/>
+              <img src={project.image} alt={`${project.title} by Ibrahim Mursalin`} decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy"/>
               <span className="pointer-events-none select-none absolute bottom-2 right-2 z-10 text-[9px] md:text-[10px] font-medium tracking-wider uppercase text-white/60 mix-blend-overlay drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] font-mono">
                 © Ibrahim Mursalin
               </span>
@@ -229,16 +228,18 @@ const Portfolio = () => {
         }
     }, [location]);
     return (<div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Portfolio – Ibrahim Mursalin, Graphic Designer</title>
-        <meta name="description" content="Selected work by Ibrahim Mursalin: logos, brand identity, t-shirts, book covers, posters, YouTube thumbnails & motion graphics."/>
-        <link rel="canonical" href="https://ibrahimmursalin.pro.bd/portfolio"/>
-        <meta property="og:title" content="Portfolio – Ibrahim Mursalin, Graphic Designer"/>
-        <meta property="og:description" content="Selected work by Ibrahim Mursalin: logos, brand identity, t-shirts, book covers, posters, YouTube thumbnails & motion graphics."/>
-        <meta property="og:url" content="https://ibrahimmursalin.pro.bd/portfolio"/>
-      </Helmet>
+      <SeoHead
+        title="Graphic Design Portfolio | Ibrahim Mursalin — Logos, Posters & Branding"
+        description="Selected graphic design work by Ibrahim Mursalin: logos, brand identity, t-shirt graphics, book covers, social media posters, YouTube thumbnails & motion graphics."
+        path="/portfolio"
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Graphic Design Portfolio", path: "/portfolio" },
+        ]}
+      />
       <AppNav />
-      <div className="pt-20 relative">
+      <main className="pt-20 relative">
         <div className="section-padding pb-8 relative overflow-hidden">
           <div className="absolute inset-0 opacity-40 pointer-events-none">
             <SignalField variant="ambient"/>
@@ -309,7 +310,7 @@ const Portfolio = () => {
             decisions: "Faces first, three-word headlines, saturated hero colour paired with dark background, and a clear visual promise that the video pays off.",
         }}/>
         </div>
-      </div>
+      </main>
       <AppFooter />
       <ImageLightbox open={!!lightboxProject} src={lightboxProject?.image ?? null} alt={lightboxProject ? `${lightboxProject.title} by Ibrahim Mursalin` : undefined} title={lightboxProject?.title} onClose={closeLightbox}/>
     </div>);

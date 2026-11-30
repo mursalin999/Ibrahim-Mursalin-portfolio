@@ -32,12 +32,13 @@ function renderAt(initialRoute) {
   );
 }
 
-describe("Projects & Web Apps — TerraFlux integration", () => {
-  it("renders BaySentinel, DesignLens, and TerraFlux on /development with detail links", () => {
+describe("Projects & Web Apps — BaySentinel, DesignLens, TerraFlux, StudyBuddy", () => {
+  it("renders all 4 projects on /development with detail links", () => {
     renderAt("/development");
-    expect(screen.getByRole("heading", { level: 3, name: /BaySentinel/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: /DesignLens/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: /TerraFlux/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /BaySentinel/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /DesignLens/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /TerraFlux/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /StudyBuddy/i })).toBeInTheDocument();
     expect(
       screen.getByText(/Environmental Technology · NASA Space Apps Challenge/i)
     ).toBeInTheDocument();
@@ -45,11 +46,12 @@ describe("Projects & Web Apps — TerraFlux integration", () => {
       screen.getByText(/Burning Activity Calendar for exploring fire activity over time/i)
     ).toBeInTheDocument();
 
-    const detailLinks = screen.getAllByRole("link", { name: /View project details/i });
+    const detailLinks = screen.getAllByRole("link", { name: /project details/i });
     const hrefs = detailLinks.map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("/development/baysentinel");
     expect(hrefs).toContain("/development/designlens");
     expect(hrefs).toContain("/development/terraflux");
+    expect(hrefs).toContain("/development/studybuddy");
   });
 
   it("renders the TerraFlux project-detail view with key features and all 8 UI/UX screenshots", () => {
@@ -70,5 +72,11 @@ describe("Projects & Web Apps — TerraFlux integration", () => {
     for (const shot of terraFlux.screenshots) {
       expect(imgSrcs).toContain(shot.src);
     }
+  });
+
+  it("renders the StudyBuddy project-detail view with methodology and status", () => {
+    renderAt("/development/studybuddy");
+    expect(screen.getByRole("heading", { level: 1, name: /^StudyBuddy$/i })).toBeInTheDocument();
+    expect(screen.getByText(/Concept & Early Full-Stack Prototype/i)).toBeInTheDocument();
   });
 });

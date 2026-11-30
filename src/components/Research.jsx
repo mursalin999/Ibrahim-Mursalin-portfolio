@@ -10,7 +10,7 @@ const products = [
         name: "DesignLens",
         tag: "AI Design Critique",
         blurb: "The product built from my thesis — an AI-powered critique tool that gives junior designers structured feedback on typography, color, hierarchy, composition & impact.",
-        href: "https://designlens-v1.lovable.app",
+        href: "https://designlens-v1.vercel.app",
         accent: "from-primary/20 to-accent/10",
         iconColor: "text-primary",
     },

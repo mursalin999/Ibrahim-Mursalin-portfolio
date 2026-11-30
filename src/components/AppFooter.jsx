@@ -20,17 +20,26 @@ const cols = [
         items: [
             { label: "About", to: "/" },
             { label: "Journey", to: "/journey" },
-            { label: "Graphic Design", to: "/graphic-design" },
-            { label: "Web & App", to: "/development" },
+            { label: "Graphic Design", to: "/portfolio" },
+            { label: "Projects & Web Apps", to: "/development" },
             { label: "Research", to: "/research" },
             { label: "Achievements", to: "/achievements" },
             { label: "Achievement Gallery", to: "/achievements-gallery" },
         ],
     },
+    {
+        title: "Projects",
+        items: [
+            { label: "Bay Sentinel", to: "/development/baysentinel" },
+            { label: "DesignLens", to: "/development/designlens" },
+            { label: "TerraFlux", to: "/development/terraflux" },
+            { label: "StudyBuddy", to: "/development/studybuddy" },
+        ],
+    },
 ];
 export default function AppFooter() {
     return (<footer className="relative border-t border-border/50 mt-24">
-      <div className="container mx-auto max-w-6xl px-5 md:px-10 py-16 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container mx-auto max-w-6xl px-5 md:px-10 py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-primary mb-3">
             Signal · Coordinates

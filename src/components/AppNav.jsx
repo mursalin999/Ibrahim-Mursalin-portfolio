@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 const links = [
     { label: "About", to: "/" },
     { label: "Journey", to: "/journey" },
-    { label: "Graphic Design", to: "/graphic-design" },
+    { label: "Graphic Design", to: "/portfolio" },
     { label: "Web & App", to: "/development" },
     { label: "Research", to: "/research" },
     { label: "Achievements", to: "/achievements" },
@@ -25,7 +25,7 @@ export default function AppNav() {
     return (<header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open
             ? "bg-background/75 backdrop-blur-xl border-b border-border/60"
             : "bg-transparent"}`}>
-      <nav className="container mx-auto flex items-center justify-between h-16 md:h-20 px-5 md:px-10">
+      <nav aria-label="Primary navigation" className="container mx-auto flex items-center justify-between h-16 md:h-20 px-5 md:px-10">
         <Link to="/" className="group flex items-center gap-2.5">
           <span className="relative w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_theme(colors.primary.DEFAULT)]">
             <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-70"/>

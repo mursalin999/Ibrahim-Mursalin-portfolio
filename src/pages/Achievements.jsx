@@ -1,29 +1,38 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Crown, Medal, Globe2, Leaf, ArrowUpRight, Waves, Trophy, Images } from "lucide-react";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import AchievementCard from "@/components/AchievementCard";
-import { featuredAchievements } from "@/data/achievements";
+import SeoHead from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
+import { allAchievements, featuredAchievements } from "@/data/achievements";
 
 const Achievements = () => {
+  const achievementsListSchema = {
+    "@type": "ItemList",
+    name: "Recognition & Achievements of Ibrahim Mursalin",
+    itemListElement: allAchievements.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.title,
+      url: `${SITE_URL}/achievements/${item.id}`,
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Recognition & Achievements — Ibrahim Mursalin</title>
-        <meta
-          name="description"
-          content="Recognition and achievements: Atlântia International STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE Arena Candidate Master."
-        />
-        <link rel="canonical" href="https://ibrahimmursalin.pro.bd/achievements" />
-        <meta property="og:title" content="Recognition & Achievements — Ibrahim Mursalin" />
-        <meta
-          property="og:description"
-          content="Milestones across scientific exploration, environmental innovation, independent research writing, and competitive chess."
-        />
-        <meta property="og:url" content="https://ibrahimmursalin.pro.bd/achievements" />
-      </Helmet>
+      <SeoHead
+        title="Recognition & Achievements | Ibrahim Mursalin — STEM Olympiads, Scholarships & Chess"
+        description="Achievements of Ibrahim Mursalin: Atlântia International STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE Arena Candidate Master."
+        path="/achievements"
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Achievements", path: "/achievements" },
+        ]}
+        extraEntities={[achievementsListSchema]}
+      />
 
       <AppNav />
 

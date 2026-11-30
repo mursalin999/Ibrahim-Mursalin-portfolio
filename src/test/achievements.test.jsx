@@ -79,7 +79,7 @@ describe("Achievements & Gallery integration", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders /achievements-gallery timeline with all 14 uploaded images, IIC placeholder, and working year filters", () => {
+  it("renders /achievements-gallery timeline with all 14 uploaded images and working year filters", () => {
     const { container } = renderAt("/achievements-gallery");
     expect(screen.getByRole("heading", { level: 1, name: /Certificates & event gallery/i })).toBeInTheDocument();
 
@@ -107,9 +107,9 @@ describe("Achievements & Gallery integration", () => {
       expect(renderedSrcs).toContain(src);
     }
 
-    // Verify editable placeholder renders for IIC 2026
-    expect(screen.getByText(/Image Placeholder/i)).toBeInTheDocument();
-    expect(screen.getByText(/IIC 2026 Certificate \/ Photo Placeholder/i)).toBeInTheDocument();
+    // Verify the removed IIC 2026 placeholder no longer renders in the gallery
+    expect(screen.queryByText(/Image Placeholder/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/IIC 2026 Certificate \/ Photo Placeholder/i)).not.toBeInTheDocument();
 
     // Verify year filtering works cleanly
     fireEvent.click(btn2025);

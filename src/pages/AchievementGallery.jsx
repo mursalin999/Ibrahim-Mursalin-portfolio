@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
@@ -8,6 +7,7 @@ import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
 import ImageLightbox from "@/components/ImageLightbox";
 import AchievementCard from "@/components/AchievementCard";
+import SeoHead from "@/components/SeoHead";
 import { achievementGalleryTimeline } from "@/data/achievements";
 
 export default function AchievementGallery() {
@@ -37,23 +37,21 @@ export default function AchievementGallery() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Achievements &amp; Certificates Gallery — Ibrahim Mursalin</title>
-        <meta
-          name="description"
-          content="Grid-based chronological timeline of certificates, award ceremonies, and recognition milestones for Ibrahim Mursalin."
-        />
-        <link rel="canonical" href="https://ibrahimmursalin.pro.bd/achievements-gallery" />
-        <meta property="og:title" content="Achievements & Certificates Gallery — Ibrahim Mursalin" />
-        <meta
-          property="og:description"
-          content="Chronological gallery of certificates, award ceremony photographs, and recognition documents across STEM olympiads, essay scholarships, and chess."
-        />
-        <meta property="og:url" content="https://ibrahimmursalin.pro.bd/achievements-gallery" />
-      </Helmet>
+      <SeoHead
+        title="Achievements & Certificates Gallery | Ibrahim Mursalin"
+        description="Chronological gallery of official certificates, scholarship confirmations, and award ceremony photographs for Ibrahim Mursalin across STEM olympiads, essay scholarships, and FIDE chess."
+        path="/achievements-gallery"
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Achievements", path: "/achievements" },
+          { name: "Achievements Gallery", path: "/achievements-gallery" },
+        ]}
+      />
 
       <AppNav />
 
+      <main>
       <section className="relative pt-32 md:pt-44 pb-12 px-5 md:px-10 overflow-hidden">
         <div className="absolute inset-0 opacity-45 pointer-events-none">
           <SignalField variant="ambient" />
@@ -105,7 +103,7 @@ export default function AchievementGallery() {
         </div>
       </section>
 
-      <main className="pb-28 px-5 md:px-10">
+      <div className="pb-28 px-5 md:px-10">
         <div className="container mx-auto max-w-6xl space-y-16">
           {visibleGroups.map((group, groupIdx) => (
             <section key={group.year} className="relative grid grid-cols-[auto_1fr] gap-5 md:gap-8">
@@ -155,6 +153,7 @@ export default function AchievementGallery() {
             </section>
           ))}
         </div>
+      </div>
       </main>
 
       <AppFooter />

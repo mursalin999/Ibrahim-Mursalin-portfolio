@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -14,6 +13,7 @@ import {
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
+import SeoHead from "@/components/SeoHead";
 import { getAchievementById } from "@/data/achievements";
 
 export default function AchievementDetail() {
@@ -27,9 +27,12 @@ export default function AchievementDetail() {
   if (!achievement) {
     return (
       <div className="min-h-screen bg-background">
-        <Helmet>
-          <title>Achievement Not Found — Ibrahim Mursalin</title>
-        </Helmet>
+        <SeoHead
+          title="Achievement Not Found | Ibrahim Mursalin"
+          description="The requested achievement record could not be found on Ibrahim Mursalin's portfolio."
+          path={`/achievements/${id || ""}`}
+          noindex
+        />
         <AppNav />
         <main className="pt-36 pb-24 px-5 md:px-10">
           <div className="container mx-auto max-w-3xl panel rounded-3xl p-8 md:p-12 text-center">
@@ -65,22 +68,24 @@ export default function AchievementDetail() {
 
   const isEssay = Boolean(achievement.relatedEssay);
   const isAtlantia = achievement.id === "atlantia-stem-olympiad-2026";
-  const canonicalUrl = `https://ibrahimmursalin.pro.bd/achievements/${achievement.id}`;
   const HeaderIcon = isEssay ? BookOpenText : Award;
 
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>{achievement.title} — Ibrahim Mursalin</title>
-        <meta name="description" content={achievement.description} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={`${achievement.title} — Ibrahim Mursalin`} />
-        <meta property="og:description" content={achievement.description} />
-        <meta property="og:url" content={canonicalUrl} />
-      </Helmet>
+      <SeoHead
+        title={`${achievement.title} | Ibrahim Mursalin`}
+        description={achievement.description}
+        path={`/achievements/${achievement.id}`}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Achievements", path: "/achievements" },
+          { name: achievement.shortTitle || achievement.title, path: `/achievements/${achievement.id}` },
+        ]}
+      />
 
       <AppNav />
 
+      <main className="pb-24">
       <section className="relative pt-32 md:pt-40 pb-12 px-5 md:px-10 overflow-hidden">
         <div className="absolute inset-0 opacity-40 pointer-events-none">
           <SignalField variant="ambient" />
@@ -134,7 +139,7 @@ export default function AchievementDetail() {
         </div>
       </section>
 
-      <main className="pb-24 px-5 md:px-10">
+      <div className="px-5 md:px-10">
         <div className="container mx-auto max-w-5xl space-y-8">
           {/* Atlântia International STEM Olympiad 2026 Detailed View */}
           {isAtlantia && (
@@ -403,6 +408,7 @@ export default function AchievementDetail() {
             </Link>
           </section>
         </div>
+      </div>
       </main>
 
       <AppFooter />

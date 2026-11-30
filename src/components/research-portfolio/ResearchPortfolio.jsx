@@ -8,9 +8,9 @@ const navLinks = [
     { label: "About", href: "#about" },
 ];
 const socials = [
-    { icon: Github, href: "https://github.com/ibrahimmursalin", label: "GitHub" },
+    { icon: Github, href: "https://github.com/mursalin999", label: "GitHub" },
     { icon: Mail, href: "mailto:ibrahimmursalin766@gmail.com", label: "Email" },
-    { icon: Globe, href: "https://designlens-v1.lovable.app", label: "Deployments" },
+    { icon: Globe, href: "https://designlens-v1.vercel.app", label: "Deployments" },
 ];
 const smoothScroll = (e, href) => {
     if (!href.startsWith("#"))
@@ -182,7 +182,7 @@ const systems = [
             "Tailwind CSS",
             "Formative Assessment Architecture",
         ],
-        href: "https://designlens-v1.lovable.app",
+        href: "https://designlens-v1.vercel.app",
     },
     {
         icon: Waves,

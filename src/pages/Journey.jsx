@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
+import SeoHead from "@/components/SeoHead";
 const milestones = [
     {
         year: "2026",
@@ -21,7 +21,7 @@ const milestones = [
         blurb: "BaySentinel (Ocean Sentinel) was named First Runner-Up at the World Sustainable Development Goals Challenge 2026 Bangladesh National Round, and selected to represent Bangladesh 🇧🇩 at the International Round in Malaysia.",
         reflection: "I couldn't attend the international round due to financial constraints, but the national recognition confirmed the project's potential. Recognition is not the destination; it is a reminder to keep building solutions that matter.",
         image: "/images/projects/baysentinel-live-map.jpg",
-        link: { label: "Bay Sentinel case study", href: "/development" },
+        link: { label: "Bay Sentinel case study", href: "/development/baysentinel" },
     },
     {
         year: "2020",
@@ -59,7 +59,7 @@ const milestones = [
         blurb: "A vision-LLM critique tool with three pedagogical personas — Mentor, Art Director and UX Reviewer — designed for self-taught junior designers.",
         reflection: "This was the moment my design practice and my research question fused. I was building the mentor I never had.",
         image: "/images/projects/designlens-critique.jpg",
-        link: { label: "Open DesignLens", href: "https://designlens-v1.lovable.app" },
+        link: { label: "Open DesignLens", href: "https://designlens-v1.vercel.app" },
     },
     {
         year: "2025",
@@ -91,7 +91,7 @@ const milestones = [
         blurb: "An open-access citizen-science platform tracking ghost fishing gear across the Bay of Bengal. Aligned with UN SDG 13 & 14.",
         reflection: "Design research shouldn't stop at the paper. Bay Sentinel is the applied side of the same belief — that human-centred technology should reach the communities usually left out.",
         image: "/images/projects/baysentinel-live-map.jpg",
-        link: { label: "Case study", href: "/development" },
+        link: { label: "Case study", href: "/development/baysentinel" },
     },
     {
         year: "Now",
@@ -121,9 +121,9 @@ function MilestoneRow({ m, i }) {
           </span>
         </div>
 
-        <h3 className="mt-3 font-heading text-2xl md:text-[28px] font-bold tracking-tight text-foreground leading-[1.15] max-w-2xl">
+        <h2 className="mt-3 font-heading text-2xl md:text-[28px] font-bold tracking-tight text-foreground leading-[1.15] max-w-2xl">
           {m.title}
-        </h3>
+        </h2>
         <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
           {m.blurb}
         </p>
@@ -147,7 +147,7 @@ function MilestoneRow({ m, i }) {
                 </a>)}
             </div>
             {m.image && (<div className="rounded-xl overflow-hidden border border-border/60 aspect-[4/3]">
-                <img src={m.image} alt={m.title} className="w-full h-full object-cover" loading="lazy"/>
+                <img src={m.image} alt={m.title} decoding="async" className="w-full h-full object-cover" loading="lazy"/>
               </div>)}
           </div>
         </motion.div>
@@ -156,14 +156,20 @@ function MilestoneRow({ m, i }) {
 }
 const Journey = () => {
     return (<div className="min-h-screen bg-background">
-      <Helmet>
-        <title>My Journey — Ibrahim Mursalin</title>
-        <meta name="description" content="From self-taught graphic designer in Mymensingh to independent HCI researcher archived on Zenodo — the ten chapters that got me here."/>
-        <link rel="canonical" href="https://ibrahimmursalin.pro.bd/journey"/>
-      </Helmet>
+      <SeoHead
+        title="Journey & Milestones | Ibrahim Mursalin — From Design to HCI Research"
+        description="From self-taught graphic designer in Mymensingh, Bangladesh to independent HCI researcher archived on Zenodo and creator of Bay Sentinel, DesignLens, and TerraFlux."
+        path="/journey"
+        pageType="ProfilePage"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Journey", path: "/journey" },
+        ]}
+      />
 
       <AppNav />
 
+      <main>
       <section className="relative pt-32 md:pt-44 pb-16 px-5 md:px-10 overflow-hidden">
         <div className="absolute inset-0 opacity-50">
           <SignalField variant="ambient"/>
@@ -186,6 +192,7 @@ const Journey = () => {
           {milestones.map((m, i) => (<MilestoneRow key={m.chapter} m={m} i={i}/>))}
         </div>
       </section>
+      </main>
 
       <AppFooter />
     </div>);

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize2 } from "lucide-react";
@@ -7,6 +6,8 @@ import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
 import ImageLightbox from "@/components/ImageLightbox";
+import SeoHead from "@/components/SeoHead";
+import { PERSON_ID, buildCanonicalUrl } from "@/lib/seo";
 import { getProjectById } from "@/data/projects";
 
 export default function ProjectDetail() {
@@ -21,9 +22,12 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen bg-background">
-        <Helmet>
-          <title>Project Not Found — Ibrahim Mursalin</title>
-        </Helmet>
+        <SeoHead
+          title="Project Not Found — Ibrahim Mursalin"
+          description="The requested project case study could not be found."
+          path={`/development/${id || ""}`}
+          noindex
+        />
         <AppNav />
         <main className="pt-36 pb-24 px-5 md:px-10">
           <div className="container mx-auto max-w-3xl panel rounded-3xl p-8 md:p-12 text-center">
@@ -41,7 +45,7 @@ export default function ProjectDetail() {
                 to="/development"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
               >
-                <ArrowLeft size={14} /> Back to Web &amp; App Development
+                <ArrowLeft size={14} /> Back to Projects &amp; Web Apps
               </Link>
             </div>
           </div>
@@ -51,7 +55,8 @@ export default function ProjectDetail() {
     );
   }
 
-  const canonicalUrl = `https://ibrahimmursalin.pro.bd/development/${project.id}`;
+  const pagePath = `/development/${project.id}`;
+  const canonicalUrl = buildCanonicalUrl(pagePath);
   const Icon = project.icon;
   const listTitle = project.keyFeatures ? "Key Features" : "Outcomes";
   const listItems = project.keyFeatures ?? project.outcome;
@@ -69,33 +74,58 @@ export default function ProjectDetail() {
       ].filter(([, v]) => Boolean(v))
     : [];
 
+  const projectEntity = {
+    "@type": project.schemaType || "CreativeWork",
+    "@id": `${canonicalUrl}#project`,
+    name: project.name,
+    description: project.description || project.tagline,
+    url: project.live || canonicalUrl,
+    sameAs: project.live ? [project.live, ...(project.relatedUrls || [])] : undefined,
+    applicationCategory: project.applicationCategory,
+    operatingSystem: project.schemaType?.includes("Application") ? "Web" : undefined,
+    creator: { "@id": PERSON_ID },
+    author: { "@id": PERSON_ID },
+    keywords: [project.name, project.category, "Ibrahim Mursalin", ...project.stack].join(", "),
+  };
+
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>
-          {project.name} — {project.category} | Ibrahim Mursalin
-        </title>
-        <meta name="description" content={project.description || project.tagline} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={`${project.name} — Ibrahim Mursalin`} />
-        <meta property="og:description" content={project.description || project.tagline} />
-        <meta property="og:url" content={canonicalUrl} />
-      </Helmet>
+      <SeoHead
+        title={project.seoTitle || `${project.name} — ${project.category} | Ibrahim Mursalin`}
+        description={project.seoDescription || project.description || project.tagline}
+        path={pagePath}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Projects & Web Apps", path: "/development" },
+          { name: project.name, path: pagePath },
+        ]}
+        extraEntities={[projectEntity]}
+      />
 
       <AppNav />
 
+      <main className="pb-28">
       <section className="relative pt-32 md:pt-40 pb-12 px-5 md:px-10 overflow-hidden">
         <div className="absolute inset-0 opacity-40 pointer-events-none">
           <SignalField variant="ambient" />
         </div>
 
         <div className="container mx-auto max-w-6xl relative z-10">
-          <Link
-            to="/development"
-            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.24em] uppercase text-muted-foreground hover:text-primary transition-colors mb-8"
-          >
-            <ArrowLeft size={13} /> All Projects &amp; Web Apps
-          </Link>
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-3">
+            <Link
+              to="/development"
+              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.24em] uppercase text-muted-foreground hover:text-primary transition-colors"
+            >
+              <ArrowLeft size={13} /> All Projects &amp; Web Apps
+            </Link>
+            <span className="text-muted-foreground/50">/</span>
+            <Link
+              to="/"
+              className="font-mono text-[11px] tracking-[0.24em] uppercase text-muted-foreground hover:text-primary transition-colors"
+            >
+              Ibrahim Mursalin Portfolio
+            </Link>
+          </nav>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -106,7 +136,9 @@ export default function ProjectDetail() {
               {project.logo ? (
                 <img
                   src={project.logo}
-                  alt={`${project.name} icon`}
+                  alt={`${project.name} application icon`}
+                  width={40}
+                  height={40}
                   className="w-10 h-10 rounded-lg border border-border/70 object-cover"
                 />
               ) : (
@@ -151,47 +183,72 @@ export default function ProjectDetail() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
                 >
-                  Launch live deployment <ExternalLink size={14} />
+                  Open live {project.name} site <ExternalLink size={14} />
                 </a>
               )}
               <Link
                 to="/development"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border/70 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
               >
-                Explore other projects <ArrowUpRight size={14} />
+                All projects by Ibrahim Mursalin <ArrowUpRight size={14} />
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border/70 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
+              >
+                Back to portfolio home
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <main className="pb-28 px-5 md:px-10">
+      <div className="px-5 md:px-10">
         <div className="container mx-auto max-w-6xl space-y-12">
           <div className="grid lg:grid-cols-[1.2fr_0.9fr] gap-6 md:gap-8">
             <section className="panel rounded-3xl p-7 md:p-10 space-y-6">
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-2">
-                  Problem &amp; Context
-                </p>
+                <h2 className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-2">
+                  Problem Statement
+                </h2>
                 <p className="text-[15px] text-muted-foreground leading-relaxed">
                   {project.problem}
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-2">
-                  Approach &amp; Design
-                </p>
+                <h2 className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-2">
+                  Personal Contribution
+                </h2>
                 <p className="text-[15px] text-muted-foreground leading-relaxed">
-                  {project.approach}
+                  {project.personalContribution || project.approach}
+                </p>
+              </div>
+              <div>
+                <h2 className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-2">
+                  Technology &amp; Methodology
+                </h2>
+                <p className="text-[15px] text-muted-foreground leading-relaxed">
+                  {project.methodology || project.approach}
                 </p>
               </div>
             </section>
 
             <aside className="panel rounded-3xl p-7 md:p-10 space-y-6">
+              {project.developmentStatus && (
+                <div>
+                  <h2 className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-2">
+                    Development Status
+                  </h2>
+                  <p className="text-sm font-medium text-foreground/90">
+                    {project.developmentStatus}
+                  </p>
+                </div>
+              )}
+
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-3">
+                <h2 className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-3">
                   {listTitle}
-                </p>
+                </h2>
                 <ul className="space-y-2.5">
                   {listItems.map((item) => (
                     <li
@@ -206,9 +263,9 @@ export default function ProjectDetail() {
               </div>
 
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-3">
+                <h2 className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-3">
                   Technology Stack
-                </p>
+                </h2>
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((t) => (
                     <span
@@ -227,9 +284,9 @@ export default function ProjectDetail() {
             <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {extendedEntries.map(([title, copy]) => (
                 <div key={title} className="panel rounded-2xl p-6">
-                  <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-primary mb-2.5">
+                  <h2 className="font-mono text-[10px] tracking-[0.25em] uppercase text-primary mb-2.5">
                     {title}
-                  </p>
+                  </h2>
                   <p className="text-sm text-muted-foreground leading-relaxed">{copy}</p>
                 </div>
               ))}
@@ -261,6 +318,7 @@ export default function ProjectDetail() {
                         src={s.src}
                         alt={s.title}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-3 right-3 p-2 rounded-full bg-background/75 backdrop-blur border border-border/60 text-foreground opacity-0 group-hover:opacity-100 transition-opacity">
@@ -278,6 +336,7 @@ export default function ProjectDetail() {
             </section>
           )}
         </div>
+      </div>
       </main>
 
       <AppFooter />
