@@ -1,13 +1,25 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award, BookOpenText, ExternalLink, ImagePlus, Images, Maximize2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  BookOpenText,
+  ExternalLink,
+  FileCheck2,
+  ImagePlus,
+  Images,
+  Maximize2,
+  Medal,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 /**
  * Reusable AchievementCard component.
- * Supports two modes:
+ * Supports:
  * 1) Gallery / Timeline card mode: pass `title`, `date`, `description`, and optional `image`
  *    (falls back to a clean editable image placeholder when `image` is null/omitted).
- * 2) Editorial featured card mode: pass `achievement` object (used on /achievements).
+ * 2) Editorial / Olympiad featured card mode: pass `achievement` object (used on /achievements).
  */
 export default function AchievementCard({
   achievement,
@@ -19,6 +31,7 @@ export default function AchievementCard({
   detailPath,
   placeholderLabel = "Certificate / Event Photo Placeholder",
   onImageClick,
+  onOpenDocument,
   index = 0,
 }) {
   // Mode 1: Direct props / Gallery card with image or placeholder, title, date, description
@@ -108,7 +121,182 @@ export default function AchievementCard({
     );
   }
 
-  // Mode 2: Editorial featured achievement card (no embedded gallery image on /achievements)
+  // Mode 2: Olympiad featured achievement card with score/rank metrics and privacy-redacted document gallery
+  if (achievement.variant === "olympiad" && Array.isArray(achievement.documents)) {
+    const certIdx = achievement.documents.findIndex((d) => d.type === "certificate");
+    const scoreIdx = achievement.documents.findIndex((d) => d.type === "scorecard");
+
+    return (
+      <motion.article
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6, delay: Math.min(index * 0.08, 0.24), ease: [0.22, 1, 0.36, 1] }}
+        className="relative overflow-hidden rounded-3xl panel mb-6 md:mb-8"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.45]"
+          style={{
+            background:
+              "radial-gradient(110% 80% at 100% 0%, hsl(45 92% 58% / 0.14) 0%, transparent 55%), radial-gradient(100% 90% at 0% 100%, hsl(160 77% 59% / 0.12) 0%, transparent 60%)",
+          }}
+        />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
+
+        <div className="relative p-7 md:p-11">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-amber-400/10 px-3 py-1.5 font-mono text-[10px] tracking-[0.26em] uppercase text-amber-300">
+                <Medal size={12} />
+                {achievement.recognition}
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-muted-foreground">
+                {achievement.organization} · {achievement.date}
+              </span>
+            </div>
+
+            <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-primary">
+              {achievement.category}
+            </span>
+          </div>
+
+          <div className="mt-6 grid lg:grid-cols-[1.25fr_0.95fr] gap-8 lg:gap-10 items-start">
+            <div>
+              <h2 className="font-heading text-2xl md:text-4xl font-bold tracking-tight text-foreground leading-[1.12]">
+                {achievement.title}
+              </h2>
+
+              <p className="mt-4 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
+                {achievement.description}
+              </p>
+
+              {/* Key Score & Ranking Metrics */}
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="rounded-xl border border-border/60 bg-background/45 p-3.5">
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-muted-foreground">
+                    Final Score
+                  </p>
+                  <p className="mt-1 font-heading text-lg font-bold text-primary">
+                    {achievement.score}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border/60 bg-background/45 p-3.5 sm:col-span-2">
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-muted-foreground">
+                    {achievement.rankingContext ? `Rank (${achievement.rankingContext})` : "Ranking"}
+                  </p>
+                  <p className="mt-1 font-heading text-base md:text-lg font-bold text-foreground leading-snug">
+                    {achievement.ranking}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border/60 bg-background/45 p-3.5">
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-muted-foreground">
+                    Accuracy
+                  </p>
+                  <p className="mt-1 font-heading text-sm font-bold text-foreground leading-snug">
+                    {achievement.accuracy}
+                  </p>
+                </div>
+              </div>
+
+              {/* Secondary Status (Grand Final invitation/eligibility) */}
+              {achievement.secondaryLabel && (
+                <div className="mt-5 rounded-xl border border-primary/25 bg-primary/[0.05] px-4 py-3.5">
+                  <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                    <Sparkles size={14} className="text-primary shrink-0" />
+                    <span>{achievement.secondaryLabel}</span>
+                  </div>
+                  {achievement.discreetNote && (
+                    <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                      {achievement.discreetNote}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Primary Document Viewing Actions */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                {certIdx >= 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenDocument?.(achievement, certIdx)}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all cursor-pointer"
+                  >
+                    <Award size={15} />
+                    View Certificate
+                  </button>
+                )}
+                {scoreIdx >= 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenDocument?.(achievement, scoreIdx)}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-primary/45 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors cursor-pointer"
+                  >
+                    <FileCheck2 size={15} />
+                    View Scorecard
+                  </button>
+                )}
+                <Link
+                  to={`/achievements/${achievement.id}`}
+                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-md border border-border/70 text-foreground/90 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
+                >
+                  Details
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Clean Two-Document Preview Gallery */}
+            <div className="rounded-2xl border border-border/60 bg-background/45 backdrop-blur-md p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-muted-foreground">
+                  Official Previews
+                </p>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] uppercase text-primary/90">
+                  <ShieldCheck size={12} />
+                  Privacy-Redacted
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3.5">
+                {achievement.documents.map((doc, docIdx) => (
+                  <button
+                    key={doc.id}
+                    type="button"
+                    onClick={() => onOpenDocument?.(achievement, docIdx)}
+                    aria-label={`${doc.actionLabel}: ${doc.title}`}
+                    className="group/thumb text-left rounded-xl border border-border/70 bg-background/60 overflow-hidden hover:border-primary/60 transition-all focus:outline-none focus:ring-2 focus:ring-primary cursor-zoom-in"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border/60 bg-white/95">
+                      <img
+                        src={doc.src}
+                        alt={doc.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top group-hover/thumb:scale-[1.03] transition-transform duration-300"
+                      />
+                      <span className="absolute top-2 right-2 p-1.5 rounded-full bg-background/80 backdrop-blur border border-border/60 text-foreground opacity-80 group-hover/thumb:opacity-100 group-hover/thumb:text-primary transition-all">
+                        <Maximize2 size={12} />
+                      </span>
+                    </div>
+                    <div className="p-2.5">
+                      <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-foreground group-hover/thumb:text-primary transition-colors truncate">
+                        {doc.label}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-muted-foreground truncate">
+                        Click to inspect &amp; zoom
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.article>
+    );
+  }
+
+  // Mode 3: Editorial / Award featured achievement card (Atlântia, Lumiere Scholars Essay)
   const isEditorial = achievement.variant === "editorial";
   const BadgeIcon = isEditorial ? BookOpenText : Award;
 
@@ -250,3 +438,4 @@ export default function AchievementCard({
     </motion.article>
   );
 }
+

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -7,18 +7,24 @@ import {
   Award,
   BookOpenText,
   ExternalLink,
+  FileCheck2,
   Images,
+  Maximize2,
+  ShieldCheck,
+  Sparkles,
   Waves,
 } from "lucide-react";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import SignalField from "@/components/signal/SignalField";
+import ImageLightbox from "@/components/ImageLightbox";
 import SeoHead from "@/components/SeoHead";
 import { getAchievementById } from "@/data/achievements";
 
 export default function AchievementDetail() {
   const { id } = useParams();
   const achievement = getAchievementById(id);
+  const [docModalIndex, setDocModalIndex] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -68,6 +74,7 @@ export default function AchievementDetail() {
 
   const isEssay = Boolean(achievement.relatedEssay);
   const isAtlantia = achievement.id === "atlantia-stem-olympiad-2026";
+  const isOlympiad = achievement.variant === "olympiad" && Array.isArray(achievement.documents);
   const HeaderIcon = isEssay ? BookOpenText : Award;
 
   return (
@@ -333,8 +340,134 @@ export default function AchievementDetail() {
             </>
           )}
 
+          {/* Olympiad Detail View (NEO Science & Coding Olympiad) */}
+          {isOlympiad && (
+            <>
+              <div className="grid lg:grid-cols-[1.25fr_0.95fr] gap-6 md:gap-8">
+                <section className="panel rounded-3xl p-7 md:p-10 space-y-5">
+                  <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary">
+                    Performance Overview
+                  </p>
+                  <h2 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                    {achievement.organization} · {achievement.category}
+                  </h2>
+                  <p className="text-[15px] text-muted-foreground leading-relaxed">
+                    {achievement.detailedDescription}
+                  </p>
+
+                  {achievement.secondaryLabel && (
+                    <div className="rounded-xl border border-primary/25 bg-primary/[0.05] px-4 py-3.5">
+                      <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                        <Sparkles size={14} className="text-primary shrink-0" />
+                        <span>{achievement.secondaryLabel}</span>
+                      </div>
+                      {achievement.discreetNote && (
+                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                          {achievement.discreetNote}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="pt-2 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setDocModalIndex(0)}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors cursor-pointer"
+                    >
+                      <Award size={15} />
+                      View Certificate
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDocModalIndex(1)}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-primary/45 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors cursor-pointer"
+                    >
+                      <FileCheck2 size={15} />
+                      View Scorecard
+                    </button>
+                  </div>
+                </section>
+
+                <aside className="panel rounded-3xl p-7 md:p-10">
+                  <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-5">
+                    Verified Details
+                  </p>
+                  <dl className="space-y-3.5">
+                    {achievement.details.map((d) => (
+                      <div
+                        key={d.label}
+                        className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 border-b border-border/40 pb-2.5 last:border-b-0 last:pb-0"
+                      >
+                        <dt className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
+                          {d.label}
+                        </dt>
+                        <dd className="text-sm text-foreground/90 font-medium sm:text-right">
+                          {d.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </aside>
+              </div>
+
+              <section className="panel rounded-3xl p-7 md:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary mb-1.5">
+                      Privacy-Safe Document Previews
+                    </p>
+                    <h2 className="font-heading text-xl md:text-2xl font-bold text-foreground">
+                      Certificate &amp; Official Scorecard
+                    </h2>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
+                    <ShieldCheck size={14} className="text-primary" />
+                    IDs, QR codes &amp; verification URLs permanently redacted
+                  </span>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {achievement.documents.map((doc, idx) => (
+                    <button
+                      key={doc.id}
+                      type="button"
+                      onClick={() => setDocModalIndex(idx)}
+                      aria-label={`${doc.actionLabel}: ${doc.title}`}
+                      className="group text-left rounded-2xl border border-border/70 bg-background/50 overflow-hidden hover:border-primary/60 transition-all focus:outline-none focus:ring-2 focus:ring-primary cursor-zoom-in"
+                    >
+                      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border/60 bg-white/95">
+                        <img
+                          src={doc.src}
+                          alt={doc.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                        />
+                        <span className="absolute top-3 right-3 p-2 rounded-full bg-background/80 backdrop-blur border border-border/60 text-foreground group-hover:text-primary transition-colors">
+                          <Maximize2 size={14} />
+                        </span>
+                      </div>
+                      <div className="p-4 flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-heading text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                            {doc.label}
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{doc.subtitle}</p>
+                        </div>
+                        <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-primary shrink-0">
+                          Zoom ↗
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+
           {/* Fallback Detail View for Previous Achievements */}
-          {!isAtlantia && !isEssay && (
+          {!isAtlantia && !isEssay && !isOlympiad && (
             <div className="grid lg:grid-cols-[1.2fr_0.9fr] gap-6 md:gap-8">
               <section className="panel rounded-3xl p-7 md:p-10 space-y-5">
                 <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-primary">
@@ -412,6 +545,16 @@ export default function AchievementDetail() {
       </main>
 
       <AppFooter />
+
+      {isOlympiad && (
+        <ImageLightbox
+          open={docModalIndex !== null}
+          documents={achievement.documents}
+          activeIndex={docModalIndex ?? 0}
+          onSelectDocument={setDocModalIndex}
+          onClose={() => setDocModalIndex(null)}
+        />
+      )}
     </div>
   );
 }

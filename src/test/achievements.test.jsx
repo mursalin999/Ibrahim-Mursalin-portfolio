@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "@/pages/Index";
@@ -91,13 +91,17 @@ describe("Achievements & Gallery integration", () => {
     expect(btn2026).toBeInTheDocument();
     expect(btn2025).toBeInTheDocument();
 
-    // Verify all 14 uploaded /assets/aistudio/ images render in the gallery (including WSDG replacement & 4 chess events)
+    // Verify all 18 gallery images render (14 existing + 4 redacted olympiad documents)
     const expectedImages = achievementGalleryTimeline
       .flatMap((group) => group.items)
       .map((item) => item.image)
       .filter(Boolean);
-    expect(expectedImages).toHaveLength(14);
+    expect(expectedImages).toHaveLength(18);
     expect(expectedImages).toContain("/assets/aistudio/Screenshot_20261122-171643_1_427a0c61.jpg");
+    expect(expectedImages).toContain("/images/achievements/neo-science-olympiad-2026-certificate.jpg");
+    expect(expectedImages).toContain("/images/achievements/neo-science-olympiad-2026-scorecard.jpg");
+    expect(expectedImages).toContain("/images/achievements/coding-olympiad-2026-certificate.jpg");
+    expect(expectedImages).toContain("/images/achievements/coding-olympiad-2026-scorecard.jpg");
     expect(expectedImages).not.toContain("/assets/aistudio/photo_of_me_798e61e6.jpg");
 
     const renderedSrcs = Array.from(container.querySelectorAll("img")).map((img) =>
@@ -136,4 +140,64 @@ describe("Achievements & Gallery integration", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/FIDE Arena Candidate Master \(ACM\) — Official Diploma/i)).toBeInTheDocument();
   });
+
+  it("renders NEO Science Olympiad and International Coding Olympiad cards with accurate metrics, lightbox zoom, and zero sensitive identifiers", async () => {
+    const { container } = renderAt("/achievements");
+
+    // Verify NEO Science Olympiad 2026-2027 verified fields
+    expect(
+      screen.getByText(/Gold Medal — 5th International NEO Science Olympiad 2026–2027/i)
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/100\/100/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/16th \/ 285 Participants/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/25\/25 Correct Answers/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Invited to the 2027 USA Grand Final/i).length).toBeGreaterThan(0);
+
+    // Verify International Coding Olympiad 2026-2027 verified fields
+    expect(
+      screen.getByText(/Gold Medal — International Coding Olympiad 2026–2027/i)
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/90\/100/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/46th \/ 1,597 Participants/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Eligible for the 2027 Coding Grand Final/i).length).toBeGreaterThan(0);
+
+    // Verify zero sensitive identifiers appear in the DOM
+    const fullText = container.textContent || "";
+    for (const secret of ["BDR1155", "7J700QT90Y", "Q9NJZRMVWZ", "78PNKOOX6P", "2T8LF0GLWS"]) {
+      expect(fullText).not.toContain(secret);
+    }
+
+    // Verify interactive View Certificate & View Scorecard modal + zoom controls
+    const certButtons = screen.getAllByRole("button", { name: /^View Certificate$/i });
+    const scoreButtons = screen.getAllByRole("button", { name: /^View Scorecard$/i });
+    expect(certButtons).toHaveLength(2);
+    expect(scoreButtons).toHaveLength(2);
+
+    fireEvent.click(certButtons[0]);
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(screen.getByText("100%")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Zoom in/i }));
+    expect(screen.getByText("125%")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Reset zoom/i }));
+    expect(screen.getByText("100%")).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+  });
+
+  it("renders dedicated detail pages for NEO Science Olympiad and International Coding Olympiad", () => {
+    renderAt("/achievements/neo-science-olympiad-2026");
+    expect(
+      screen.getByRole("heading", { level: 1, name: /5th International NEO Science Olympiad/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/29 November 2026/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /^View Certificate$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^View Scorecard$/i })).toBeInTheDocument();
+  });
 });
+

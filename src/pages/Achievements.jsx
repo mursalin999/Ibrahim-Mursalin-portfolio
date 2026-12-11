@@ -1,14 +1,17 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Crown, Medal, Globe2, Leaf, ArrowUpRight, Waves, Trophy, Images } from "lucide-react";
 import AppNav from "@/components/AppNav";
 import AppFooter from "@/components/AppFooter";
 import AchievementCard from "@/components/AchievementCard";
+import ImageLightbox from "@/components/ImageLightbox";
 import SeoHead from "@/components/SeoHead";
 import { SITE_URL } from "@/lib/seo";
 import { allAchievements, featuredAchievements } from "@/data/achievements";
 
 const Achievements = () => {
+  const [docModal, setDocModal] = useState(null);
   const achievementsListSchema = {
     "@type": "ItemList",
     name: "Recognition & Achievements of Ibrahim Mursalin",
@@ -24,7 +27,7 @@ const Achievements = () => {
     <div className="min-h-screen bg-background">
       <SeoHead
         title="Recognition & Achievements | Ibrahim Mursalin — STEM Olympiads, Scholarships & Chess"
-        description="Achievements of Ibrahim Mursalin: Atlântia International STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE Arena Candidate Master."
+        description="Achievements of Ibrahim Mursalin: 5th International NEO Science Olympiad Gold Medal (Astronomy), International Coding Olympiad Gold Medal (Computer Science), Atlântia International STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE Arena Candidate Master."
         path="/achievements"
         pageType="CollectionPage"
         breadcrumbs={[
@@ -66,9 +69,16 @@ const Achievements = () => {
             </Link>
           </motion.div>
 
-          {/* ── NEW FEATURED ACHIEVEMENTS (Atlântia 2026 & Lumiere Scholars 2026) ── */}
+          {/* ── FEATURED ACHIEVEMENTS (NEO Science 2026, Coding Olympiad 2026, Atlântia 2026 & Lumiere Scholars 2026) ── */}
           {featuredAchievements.map((item, idx) => (
-            <AchievementCard key={item.id} achievement={item} index={idx} />
+            <AchievementCard
+              key={item.id}
+              achievement={item}
+              index={idx}
+              onOpenDocument={(ach, docIndex) =>
+                setDocModal({ documents: ach.documents, activeIndex: docIndex })
+              }
+            />
           ))}
 
           {/* ── FEATURED · BOCE 2026 ── */}
@@ -420,6 +430,16 @@ const Achievements = () => {
       </main>
 
       <AppFooter />
+
+      <ImageLightbox
+        open={Boolean(docModal)}
+        documents={docModal?.documents}
+        activeIndex={docModal?.activeIndex ?? 0}
+        onSelectDocument={(nextIdx) =>
+          setDocModal((prev) => (prev ? { ...prev, activeIndex: nextIdx } : prev))
+        }
+        onClose={() => setDocModal(null)}
+      />
     </div>
   );
 };
