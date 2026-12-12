@@ -91,13 +91,15 @@ describe("Achievements & Gallery integration", () => {
     expect(btn2026).toBeInTheDocument();
     expect(btn2025).toBeInTheDocument();
 
-    // Verify all 18 gallery images render (14 existing + 4 redacted olympiad documents)
+    // Verify all 20 gallery images render (14 existing + 4 olympiad + 2 Hi-Lingua redacted documents)
     const expectedImages = achievementGalleryTimeline
       .flatMap((group) => group.items)
       .map((item) => item.image)
       .filter(Boolean);
-    expect(expectedImages).toHaveLength(18);
+    expect(expectedImages).toHaveLength(20);
     expect(expectedImages).toContain("/assets/aistudio/Screenshot_20261122-171643_1_427a0c61.jpg");
+    expect(expectedImages).toContain("/images/achievements/hi-lingua-2026-certificate.jpg");
+    expect(expectedImages).toContain("/images/achievements/hi-lingua-2026-scorecard.jpg");
     expect(expectedImages).toContain("/images/achievements/neo-science-olympiad-2026-certificate.jpg");
     expect(expectedImages).toContain("/images/achievements/neo-science-olympiad-2026-scorecard.jpg");
     expect(expectedImages).toContain("/images/achievements/coding-olympiad-2026-certificate.jpg");
@@ -163,7 +165,16 @@ describe("Achievements & Gallery integration", () => {
 
     // Verify zero sensitive identifiers appear in the DOM
     const fullText = container.textContent || "";
-    for (const secret of ["BDR1155", "7J700QT90Y", "Q9NJZRMVWZ", "78PNKOOX6P", "2T8LF0GLWS"]) {
+    for (const secret of [
+      "BDR1155",
+      "7J700QT90Y",
+      "Q9NJZRMVWZ",
+      "78PNKOOX6P",
+      "2T8LF0GLWS",
+      "GFRWTU0WYI",
+      "NME9C0E5YK",
+      "my.hi-lingua.org",
+    ]) {
       expect(fullText).not.toContain(secret);
     }
 
@@ -190,7 +201,61 @@ describe("Achievements & Gallery integration", () => {
     });
   });
 
-  it("renders dedicated detail pages for NEO Science Olympiad and International Coding Olympiad", () => {
+  it("renders Hi-Lingua Language Competition 2026-2027 card with verified score, ranking, Barcelona Grand Final qualification, and both document lightboxes", async () => {
+    const { container } = renderAt("/achievements");
+
+    expect(
+      screen.getByText(/Gold Medal — Hi-Lingua Language Competition 2026–2027/i)
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/English Essay Writing/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/96\/100/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/17th \/ 1,134 Participants/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/Qualified for the Barcelona Grand Final \(8–13 April 2027\)/i).length
+    ).toBeGreaterThan(0);
+
+    const hiCertBtn = screen.getByRole("button", { name: /^View Gold Medal Certificate$/i });
+    const hiScoreBtn = screen.getByRole("button", { name: /^View Official Essay Scorecard$/i });
+    expect(hiCertBtn).toBeInTheDocument();
+    expect(hiScoreBtn).toBeInTheDocument();
+
+    // Open Gold Medal Certificate lightbox
+    fireEvent.click(hiCertBtn);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(
+      screen.getByText(/5th Hi-Lingua Language Competition — Gold Medal Certificate/i)
+    ).toBeInTheDocument();
+
+    // Switch to Official Essay Scorecard tab inside lightbox
+    fireEvent.click(screen.getByRole("tab", { name: /^Official Essay Scorecard$/i }));
+    expect(
+      screen.getByText(/5th Hi-Lingua Language Competition — Official Essay Scorecard/i)
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    // Open directly via Official Essay Scorecard button
+    fireEvent.click(hiScoreBtn);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(
+      screen.getByText(/5th Hi-Lingua Language Competition — Official Essay Scorecard/i)
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    const fullText = container.textContent || "";
+    expect(fullText).not.toContain("BDR1155");
+    expect(fullText).not.toContain("GFRWTU0WYI");
+    expect(fullText).not.toContain("NME9C0E5YK");
+  });
+
+  it("renders dedicated detail pages for Hi-Lingua, NEO Science Olympiad, and International Coding Olympiad", () => {
     renderAt("/achievements/neo-science-olympiad-2026");
     expect(
       screen.getByRole("heading", { level: 1, name: /5th International NEO Science Olympiad/i })
@@ -198,6 +263,14 @@ describe("Achievements & Gallery integration", () => {
     expect(screen.getAllByText(/29 November 2026/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /^View Certificate$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^View Scorecard$/i })).toBeInTheDocument();
+
+    renderAt("/achievements/hi-lingua-2026");
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Gold Medal — Hi-Lingua Language Competition 2026–2027/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/Afroz Khan Model School, Bangladesh/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /^View Gold Medal Certificate$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^View Official Essay Scorecard$/i })).toBeInTheDocument();
   });
 });
 

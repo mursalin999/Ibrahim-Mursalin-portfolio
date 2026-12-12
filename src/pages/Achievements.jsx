@@ -27,7 +27,7 @@ const Achievements = () => {
     <div className="min-h-screen bg-background">
       <SeoHead
         title="Recognition & Achievements | Ibrahim Mursalin — STEM Olympiads, Scholarships & Chess"
-        description="Achievements of Ibrahim Mursalin: 5th International NEO Science Olympiad Gold Medal (Astronomy), International Coding Olympiad Gold Medal (Computer Science), Atlântia International STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE Arena Candidate Master."
+        description="Achievements of Ibrahim Mursalin: 5th Hi-Lingua Language Competition 2026–2027 Gold Medal (English Essay Writing), 5th International NEO Science Olympiad Gold Medal (Astronomy), International Coding Olympiad Gold Medal (Computer Science), Atlântia International STEM Olympiad 2026 Gold Medal, Lumiere Scholars Essay Award 30% Merit Scholarship, BOCE 2026, IIC 2026, WSDG 2026, and FIDE Arena Candidate Master."
         path="/achievements"
         pageType="CollectionPage"
         breadcrumbs={[
@@ -69,7 +69,7 @@ const Achievements = () => {
             </Link>
           </motion.div>
 
-          {/* ── FEATURED ACHIEVEMENTS (NEO Science 2026, Coding Olympiad 2026, Atlântia 2026 & Lumiere Scholars 2026) ── */}
+          {/* ── FEATURED ACHIEVEMENTS (Hi-Lingua 2026–2027, NEO Science 2026, Coding Olympiad 2026, Atlântia 2026 & Lumiere Scholars 2026) ── */}
           {featuredAchievements.map((item, idx) => (
             <AchievementCard
               key={item.id}

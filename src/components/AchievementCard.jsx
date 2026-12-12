@@ -190,10 +190,10 @@ export default function AchievementCard({
                 </div>
                 <div className="rounded-xl border border-border/60 bg-background/45 p-3.5">
                   <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-muted-foreground">
-                    Accuracy
+                    {achievement.fourthMetricLabel || "Accuracy"}
                   </p>
                   <p className="mt-1 font-heading text-sm font-bold text-foreground leading-snug">
-                    {achievement.accuracy}
+                    {achievement.fourthMetricValue || achievement.accuracy}
                   </p>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function AchievementCard({
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all cursor-pointer"
                   >
                     <Award size={15} />
-                    View Certificate
+                    {achievement.documents[certIdx]?.actionLabel || "View Certificate"}
                   </button>
                 )}
                 {scoreIdx >= 0 && (
@@ -232,7 +232,7 @@ export default function AchievementCard({
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-primary/45 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors cursor-pointer"
                   >
                     <FileCheck2 size={15} />
-                    View Scorecard
+                    {achievement.documents[scoreIdx]?.actionLabel || "View Scorecard"}
                   </button>
                 )}
                 <Link

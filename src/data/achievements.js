@@ -1,5 +1,93 @@
 export const featuredAchievements = [
   {
+    id: "hi-lingua-2026",
+    featured: true,
+    variant: "olympiad",
+    eyebrow: "5th Hi-Lingua Language Competition · 2026–2027 Season",
+    title: "Gold Medal — Hi-Lingua Language Competition 2026–2027",
+    shortTitle: "5th Hi-Lingua Language Competition — Gold Medal, 2026",
+    organization: "5th Hi-Lingua Language Competition",
+    round: "Official Essay Challenge · Grades 9–10–11 Group",
+    year: "2026",
+    date: "29 November 2026",
+    recognition: "Gold Medal",
+    category: "English Essay Writing",
+    gradeDivision: "Grades 9–10–11",
+    score: "96/100",
+    ranking: "17th / 1,134 Participants",
+    rankingContext: "Grades 9–10–11 Group",
+    accuracy: "404 Words · 7m 27s",
+    fourthMetricLabel: "Writing & Time",
+    fourthMetricValue: "404 Words · 7m 27s",
+    secondaryLabel: "Qualified for the Barcelona Grand Final (8–13 April 2027)",
+    discreetNote:
+      "Qualified for the Hi-Lingua Grand Final in Barcelona, Spain (8–13 April 2027); spots are limited and allocated on a first-come, first-served basis.",
+    description:
+      "Awarded a Gold Medal in English Essay Writing at the 5th Hi-Lingua Language Competition 2026–2027 (29 November 2026) with a final score of 96/100, ranking 17th out of 1,134 participants in the Grades 9–10–11 group and qualifying for the Barcelona Grand Final (8–13 April 2027).",
+    detailedDescription:
+      "Represented Afroz Khan Model School, Bangladesh in the English Essay Writing category (Grades 9–10–11 group) at the 5th Hi-Lingua Language Competition 2026–2027 on 29 November 2026. Scored 96.00/100 across all five rubric dimensions (Content & Ideas 28.00/30, Organization & Structure 19.50/20, Language Use 19.00/20, Cohesion & Coherence 9.50/10, and Accuracy & Mechanics 20.00/20; 404 words in 7 min 27 sec with zero deductions), placing 17th among 1,134 participants and qualifying for the Hi-Lingua Grand Final in Barcelona, Spain (8–13 April 2027).",
+    highlights: [
+      "Gold Medal",
+      "English Essay Writing",
+      "96/100 Score",
+      "17th / 1,134 Participants",
+    ],
+    relatedProject: null,
+    relatedEssay: null,
+    details: [
+      { label: "Competition", value: "5th Hi-Lingua Language Competition 2026–2027" },
+      { label: "Award", value: "Gold Medal" },
+      { label: "Category", value: "English Essay Writing" },
+      { label: "School", value: "Afroz Khan Model School, Bangladesh" },
+      { label: "Final Score", value: "96/100 (404 words · 7m 27s)" },
+      { label: "Group Ranking", value: "17th / 1,134 Participants (Grades 9–10–11)" },
+      { label: "Competition Date", value: "29 November 2026" },
+      {
+        label: "Grand Final Status",
+        value: "Qualified for the Barcelona Grand Final (8–13 April 2027)",
+      },
+    ],
+    documents: [
+      {
+        id: "hi-lingua-certificate",
+        type: "certificate",
+        actionLabel: "View Gold Medal Certificate",
+        label: "Gold Medal Certificate",
+        title: "5th Hi-Lingua Language Competition — Gold Medal Certificate",
+        subtitle: "English Essay Writing · 29 November 2026 · Privacy-safe redacted preview",
+        src: "/images/achievements/hi-lingua-2026-certificate.jpg",
+        alt: "Privacy-redacted Gold Medal Certificate for Ibrahim Mursalin in English Essay Writing at the 5th Hi-Lingua Language Competition 2026–2027",
+      },
+      {
+        id: "hi-lingua-scorecard",
+        type: "scorecard",
+        actionLabel: "View Official Essay Scorecard",
+        label: "Official Essay Scorecard",
+        title: "5th Hi-Lingua Language Competition — Official Essay Scorecard",
+        subtitle: "Score 96/100 · Rank 17 / 1,134 (Grades 9–10–11) · Privacy-safe redacted preview",
+        src: "/images/achievements/hi-lingua-2026-scorecard.jpg",
+        alt: "Privacy-redacted Official Essay Scorecard for Ibrahim Mursalin showing 96/100 score, 17th out of 1,134 participants in Grades 9–10–11, and Barcelona Grand Final qualification at the 5th Hi-Lingua Language Competition",
+      },
+    ],
+    evidenceImages: [
+      {
+        id: "hi-lingua-certificate",
+        label: "Gold Medal Certificate",
+        caption:
+          "Gold Medal Certificate in English Essay Writing at the 5th Hi-Lingua Language Competition 2026–2027 (privacy identifiers redacted).",
+        src: "/images/achievements/hi-lingua-2026-certificate.jpg",
+      },
+      {
+        id: "hi-lingua-scorecard",
+        label: "Official Essay Scorecard",
+        caption:
+          "Official Essay Report showing 96/100 score, 17th/1,134 group ranking in Grades 9–10–11, and Barcelona Grand Final qualification (privacy identifiers redacted).",
+        src: "/images/achievements/hi-lingua-2026-scorecard.jpg",
+      },
+    ],
+    externalLinks: [],
+  },
+  {
     id: "neo-science-olympiad-2026",
     featured: true,
     variant: "olympiad",
@@ -479,6 +567,28 @@ export const achievementGalleryTimeline = [
     year: "2026",
     periodLabel: "2026 Milestones",
     items: [
+      {
+        id: "hi-lingua-certificate-2026",
+        achievementId: "hi-lingua-2026",
+        title: "5th Hi-Lingua Language Competition — Gold Medal Certificate",
+        date: "29 November 2026",
+        category: "English Essay Writing · Gold Medal",
+        description:
+          "Official Gold Medal Certificate in English Essay Writing at the 5th Hi-Lingua Language Competition 2026–2027 (privacy-safe redacted preview).",
+        image: "/images/achievements/hi-lingua-2026-certificate.jpg",
+        detailPath: "/achievements/hi-lingua-2026",
+      },
+      {
+        id: "hi-lingua-scorecard-2026",
+        achievementId: "hi-lingua-2026",
+        title: "5th Hi-Lingua Language Competition — Official Essay Scorecard",
+        date: "29 November 2026",
+        category: "Score 96/100 · Rank 17/1,134",
+        description:
+          "Official essay report confirming 96/100 score, 17th out of 1,134 participants in Grades 9–10–11, and Barcelona Grand Final qualification (privacy-safe redacted preview).",
+        image: "/images/achievements/hi-lingua-2026-scorecard.jpg",
+        detailPath: "/achievements/hi-lingua-2026",
+      },
       {
         id: "neo-certificate-2026",
         achievementId: "neo-science-olympiad-2026",

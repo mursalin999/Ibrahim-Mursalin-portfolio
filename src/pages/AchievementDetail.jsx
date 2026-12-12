@@ -75,6 +75,8 @@ export default function AchievementDetail() {
   const isEssay = Boolean(achievement.relatedEssay);
   const isAtlantia = achievement.id === "atlantia-stem-olympiad-2026";
   const isOlympiad = achievement.variant === "olympiad" && Array.isArray(achievement.documents);
+  const certIdx = isOlympiad ? achievement.documents.findIndex((d) => d.type === "certificate") : -1;
+  const scoreIdx = isOlympiad ? achievement.documents.findIndex((d) => d.type === "scorecard") : -1;
   const HeaderIcon = isEssay ? BookOpenText : Award;
 
   return (
@@ -370,22 +372,26 @@ export default function AchievementDetail() {
                   )}
 
                   <div className="pt-2 flex flex-wrap gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setDocModalIndex(0)}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors cursor-pointer"
-                    >
-                      <Award size={15} />
-                      View Certificate
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDocModalIndex(1)}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-primary/45 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors cursor-pointer"
-                    >
-                      <FileCheck2 size={15} />
-                      View Scorecard
-                    </button>
+                    {certIdx >= 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setDocModalIndex(certIdx)}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors cursor-pointer"
+                      >
+                        <Award size={15} />
+                        {achievement.documents[certIdx]?.actionLabel || "View Certificate"}
+                      </button>
+                    )}
+                    {scoreIdx >= 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setDocModalIndex(scoreIdx)}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-primary/45 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors cursor-pointer"
+                      >
+                        <FileCheck2 size={15} />
+                        {achievement.documents[scoreIdx]?.actionLabel || "View Scorecard"}
+                      </button>
+                    )}
                   </div>
                 </section>
 
